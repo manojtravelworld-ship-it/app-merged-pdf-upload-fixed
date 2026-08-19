@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-body: 'Nunito', sans-serif;
+  --font-display: 'Baloo 2', sans-serif;
+}
+
+body {
+  background: radial-gradient(ellipse at top, #1B3226 0%, #0F1F16 55%, #0B160F 100%);
+  color: #fdf6ec;
+  min-height: 100vh;
+}
+
+::selection { background: #e8a33d; color: #16241d; }
+
+/* ── Floating hardware dock — positioning copied from the reference app
+   (Nexus Justice) inline <style>, then adjusted: the reference offsets
+   the dock left by 88px on sm+ screens to compensate for its fixed
+   left sidebar; this app's layout is a centered column with no
+   sidebar, so centering seemed like the natural equivalent at first.
+   In practice centered-bottom turned out to be exactly where page
+   action buttons/headers tend to sit too — this is what was
+   repeatedly hiding buttons underneath the dock (Material Studio's
+   "Create all materials again", reported more than once). Moved to
+   bottom-right on desktop/tablet instead — the standard, much safer
+   position for a persistent floating widget, since almost no page
+   layout puts its primary actions in that specific corner. Mobile
+   keeps the original centered, near-full-width bar (see the
+   component's own w-[calc(100%-80px)] sizing) — centering a wide bar
+   is still the right call there; only larger screens change, where
+   the component already renders as a compact, non-full-width bar. ── */
+.hardware-dock-center {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+@media (min-width: 768px) {
+  .hardware-dock-center {
+    bottom: 24px;
+    left: auto;
+    right: 24px;
+    transform: none;
+  }
+}
+
+/* Thin indigo scrollbar inside the pane's transcription boxes (reference) */
+.custom-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #312e81; border-radius: 10px; }
+
+/* Creation actions must remain visually discoverable while a PDF is being
+   indexed. They stay disabled until indexing finishes, but never fade into
+   the dark Material Studio panel. */
+button.bg-amber:disabled {
+  opacity: 0.88 !important;
+  background-color: #f6b51b !important;
+  color: #10261c !important;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 0 3px rgba(246, 181, 27, 0.14);
+  cursor: wait;
+}
